@@ -1,0 +1,22 @@
+services:
+
+  micro1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: micro1-service
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+    networks:
+      - aaaimx-net
+
+# ── Red externa ────────────────────────────────────────────────────
+# Se une a la red creada por el stack principal (AAAIMX)
+# El stack principal debe estar corriendo antes de levantar este servicio
+networks:
+  aaaimx-net:
+    external: true
+    name: aaaimx-net
